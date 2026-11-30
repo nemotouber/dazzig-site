@@ -8,6 +8,7 @@ App Store Connect 필수 항목(개인정보처리방침 URL·지원 URL)과 앱
 | `index.html` | 앱 소개 | 마케팅 URL (선택) |
 | `privacy.html` | 개인정보처리방침 | **개인정보 처리방침 URL (필수)** |
 | `support.html` | 문의·FAQ | **지원 URL (필수)** |
+| `pricing.html` | 다찍어 플러스 요금·결제·해지·환불 안내 | — (그로블 결제창 **진입 페이지**로 등록) |
 | `CNAME` | GitHub Pages 커스텀 도메인 | — |
 | `robots.txt` · `sitemap.xml` | 검색엔진 크롤링 안내 (SEO) | — |
 | `og.jpg` | 링크 공유 미리보기 이미지 1200×630 | — |
@@ -17,7 +18,7 @@ App Store Connect 필수 항목(개인정보처리방침 URL·지원 URL)과 앱
 
 - 세 페이지 모두 `canonical`·Open Graph·Twitter 카드·JSON-LD(`SoftwareApplication`/`Organization`/`WebSite`, 지원 페이지는 `FAQPage`, 문서 페이지는 `BreadcrumbList`)가 들어 있습니다.
 - 사이트 배포 후 **Google Search Console**과 **네이버 서치어드바이저**에 `dazzig.com`을 등록하고 `sitemap.xml`을 제출하세요. 발급받는 인증 메타태그는 `index.html` 상단 주석을 풀어 채웁니다.
-- `og.jpg`는 `site/og.svg` 같은 소스 없이 macOS `qlmanage`로 렌더한 결과물입니다. 문구를 바꾸려면 새로 만들어 1200×630 JPEG로 교체하면 됩니다.
+- `og.jpg`의 원본은 `design/og/og.html`이고 `bash design/og/render.sh`로 다시 렌더합니다(헤드리스 Chrome + 로컬 Pretendard). 이미지를 바꾸면 `index.html`의 `og.jpg?v=N`을 올리고, 카카오톡은 developers.kakao.com의 OG 캐시 초기화 도구로 `https://dazzig.com/`을 비워야 새 미리보기가 뜹니다.
 - `sitemap.xml`의 `lastmod`는 페이지를 고칠 때 함께 갱신하세요.
 
 ## 올리기 전에 채워야 할 것
